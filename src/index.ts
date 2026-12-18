@@ -13,18 +13,22 @@ const app = new App({
             await say(`YOOOOOOO <@${event.user}> WASSGUD! WELCOME TO THE HOOD! :sk1::sk2::sk3::sk4::sk5::sk6::sk7::sk8: `)
         }
     })
-    await app.start(process.env.PORT || 3000);
-    app.logger.info('Your slack bot is running!')
-})();
-// This will match any message that contains 👋
+
 app.message('queso', async ({ message, say }) => {
-  // Handle only newly posted messages here
   if (
     message.subtype === undefined ||
     message.subtype === 'bot_message' ||
     message.subtype === 'file_share' ||
     message.subtype === 'thread_broadcast'
   ) {
-    await say(`queso is the GOAR`);
+    await say('queso is the GOAT');
   }
 });
+
+app.command('/hexa', async ({ command, ack, respond }) => {
+  await ack();
+  await respond('Hexa-Programmer is an independent software dev!');
+});
+    await app.start(process.env.PORT || 3000);
+    app.logger.info(`Your slack bot is running!`)
+})();
